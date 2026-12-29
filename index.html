@@ -1107,8 +1107,8 @@
 
       function extractSalesforceCaseId(rawLink) {
         if (!rawLink) return null;
-        const match = rawLink.match(/(500[a-zA-Z0-9]{12,15})/);
-        return match ? match : null;
+        const match = rawLink.match(/500[a-zA-Z0-9]{12,15}/);
+        return match ? match.at(0) : null;
       }
 
       function getPlaceholderForAdditionalType(typeVal) {
@@ -1549,9 +1549,10 @@
         renderAdditionalItems();
         updateUI(false);
 
-        const rowInputs = additionalItemsContainer.querySelectorAll('input');
-        if (rowInputs.length > 0) {
-          rowInputs[rowInputs.length - 1].focus();
+        const rowInputs = Array.from(additionalItemsContainer.querySelectorAll('input'));
+        const lastInput = rowInputs.at(-1);
+        if (lastInput) {
+          lastInput.focus();
         }
       });
 
