@@ -759,18 +759,35 @@
                 </div>
               </div>
 
-              <div class="field-item">
-                <div class="static-label-bar">
-                  <label class="static-label" for="caseSubject">Case Subject</label>
-                  <span class="lock-tag tag-optional">Optional</span>
+              <div class="field-grid-two">
+                <div class="field-item">
+                  <div class="static-label-bar">
+                    <label class="static-label" for="caseCreated">Case Created Date/Time</label>
+                    <span class="lock-tag tag-optional">Optional</span>
+                  </div>
+                  <input
+                    type="text"
+                    id="caseCreated"
+                    class="input-control mono"
+                    placeholder="e.g., 12/28/2026, 3:15 PM PST"
+                    autocomplete="off"
+                  >
+                  <p class="field-hint">Paste raw date/time string from Salesforce (helps correlate incidents &amp; NRQL windows).</p>
                 </div>
-                <input
-                  type="text"
-                  id="caseSubject"
-                  class="input-control"
-                  placeholder="Enter the case subject line"
-                  autocomplete="off"
-                >
+
+                <div class="field-item">
+                  <div class="static-label-bar">
+                    <label class="static-label" for="caseSubject">Case Subject</label>
+                    <span class="lock-tag tag-optional">Optional</span>
+                  </div>
+                  <input
+                    type="text"
+                    id="caseSubject"
+                    class="input-control"
+                    placeholder="Enter the case subject line"
+                    autocomplete="off"
+                  >
+                </div>
               </div>
 
               <div class="field-item">
@@ -959,8 +976,9 @@
                 <textarea
                   id="caseHistory"
                   class="textarea-control tall"
-                  placeholder="Preface each message with 'Customer:' or 'Support:'..."
+                  placeholder="Preface each message with 'Customer:' or 'Support:' (keep Salesforce date/time headers if handy, e.g., [12/28/2026 2:10 PM] Customer: ...)..."
                 ></textarea>
+                <p class="field-hint">Keeping message date/time headers (if handy) helps gauge case pacing, urgency, and incident timelines.</p>
               </div>
             </div>
           </div>
@@ -1047,6 +1065,7 @@
       const fields = {
         caseNumber: document.getElementById('caseNumber'),
         caseLink: document.getElementById('caseLink'),
+        caseCreated: document.getElementById('caseCreated'),
         caseSubject: document.getElementById('caseSubject'),
         caseDescription: document.getElementById('caseDescription'),
         orgName: document.getElementById('orgName'),
@@ -1378,6 +1397,7 @@
         const caseNumOut = rawCaseNum || '[REQUIRED - Support Case Number]';
         const caseLinkOut = valOrNA(fields.caseLink);
         const sfId = extractSalesforceCaseId(fields.caseLink.value.trim());
+        const caseCreatedOut = valOrNA(fields.caseCreated);
 
         const subjectOut = valOrNA(fields.caseSubject);
         const orgNameOut = valOrNA(fields.orgName);
@@ -1424,6 +1444,7 @@
           '',
           'Support Case Number: ' + caseNumOut,
           'Case Link: ' + caseLinkOut + (sfId ? ' (Salesforce Case ID: ' + sfId + ')' : ''),
+          'Case Created: ' + caseCreatedOut,
           'Case Subject: ' + subjectOut,
           'Organization Name: ' + orgNameOut,
           'Organization ID: ' + orgIdOut,
