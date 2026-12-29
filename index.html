@@ -1,0 +1,1626 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Support Case Intake Form</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #dce2ea;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #64748b;
+      --brand: #007e8a;
+      --brand-hover: #006670;
+      --brand-soft: #e6f4f5;
+      --brand-ink: #ffffff;
+      --accent: #0284c7;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --ok: #047857;
+      --ok-bg: #ecfdf5;
+      --radius: 10px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: var(--space-4) var(--space-6);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--brand);
+      color: var(--brand-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-6);
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      align-items: start;
+    }
+
+    @media (min-width: 980px) {
+      .layout-grid {
+        grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.85fr);
+      }
+      .sticky-panel {
+        position: sticky;
+        top: var(--space-6);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: var(--space-4) var(--space-6);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .card-body {
+      padding: var(--space-6);
+    }
+
+    .path-selector {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+
+    @media (min-width: 600px) {
+      .path-selector {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .path-option {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: var(--space-3) var(--space-4);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      font-family: inherit;
+    }
+
+    .path-option:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+    }
+
+    .path-option:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .path-option[aria-checked="true"] {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .path-option-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .path-radio-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .path-option[aria-checked="true"] .path-radio-dot {
+      border-color: var(--brand);
+      background: var(--brand);
+    }
+
+    .path-option[aria-checked="true"] .path-radio-dot::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--surface);
+    }
+
+    .path-option-desc {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .form-section {
+      margin-bottom: var(--space-6);
+      padding-bottom: var(--space-6);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-section:last-of-type {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .section-heading {
+      margin: 0 0 var(--space-4) 0;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .field-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .field-grid-two {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    @media (min-width: 640px) {
+      .field-grid-two {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .static-label-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      user-select: none;
+    }
+
+    .static-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lock-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .tag-required {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .tag-optional {
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+
+    .input-control,
+    .textarea-control,
+    .select-control {
+      width: 100%;
+      font-family: var(--font);
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-control.mono {
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .textarea-control {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .textarea-control.tall {
+      min-height: 130px;
+    }
+
+    .input-control::placeholder,
+    .textarea-control::placeholder {
+      color: #94a3b8;
+    }
+
+    .input-control:hover,
+    .textarea-control:hover,
+    .select-control:hover {
+      border-color: #94a3b8;
+    }
+
+    .input-control:focus,
+    .textarea-control:focus,
+    .select-control:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(0, 126, 138, 0.16);
+    }
+
+    .input-control.is-invalid,
+    .textarea-control.is-invalid {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .input-control.is-warn {
+      border-color: #d97706;
+      background: var(--warn-bg);
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .field-feedback {
+      font-size: 12px;
+      margin: 0;
+      font-weight: 500;
+      display: none;
+    }
+
+    .field-feedback.error {
+      display: block;
+      color: var(--danger);
+    }
+
+    .field-feedback.warn {
+      display: block;
+      color: var(--warn);
+    }
+
+    .field-feedback.extracted {
+      display: block;
+      color: var(--ok);
+      font-family: var(--mono);
+    }
+
+    .inline-choice-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .segmented-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--surface-subtle);
+    }
+
+    .seg-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .seg-btn:not(:last-child) {
+      border-right: 1px solid var(--border-strong);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--brand);
+      color: var(--brand-ink);
+      font-weight: 600;
+    }
+
+    .seg-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .conditional-block {
+      display: none;
+    }
+
+    .conditional-block.is-visible {
+      display: flex;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      align-items: center;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+      width: 100%;
+      padding: 11px 18px;
+      font-size: 14px;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+    }
+
+    .btn-primary.copied {
+      background: var(--ok);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .additional-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .additional-empty-state {
+      padding: var(--space-3) var(--space-4);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .additional-item-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+      padding: var(--space-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      align-items: start;
+    }
+
+    @media (min-width: 640px) {
+      .additional-item-row {
+        grid-template-columns: minmax(195px, 0.9fr) minmax(0, 1.4fr) auto;
+      }
+      .additional-item-row.has-custom-label {
+        grid-template-columns: minmax(150px, 0.7fr) minmax(135px, 0.7fr) minmax(0, 1.15fr) auto;
+      }
+    }
+
+    .additional-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .btn-delete-row {
+      background: var(--surface);
+      color: var(--danger);
+      border-color: var(--danger-border);
+      padding: 9px 12px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .btn-delete-row:hover {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .additional-actions-row {
+      display: flex;
+      align-items: center;
+      margin-top: 2px;
+    }
+
+    .rename-helper {
+      padding: var(--space-3) var(--space-4);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--space-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .rename-helper-label {
+      font-size: 12px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .rename-helper-value {
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .validation-banner {
+      display: none;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 12.5px;
+      margin-bottom: var(--space-4);
+    }
+
+    .validation-banner.is-visible {
+      display: block;
+    }
+
+    .validation-banner strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .validation-banner ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+    }
+
+    .output-pre {
+      margin: 0 0 var(--space-4) 0;
+      padding: var(--space-4);
+      background: #0f172a;
+      color: #f1f5f9;
+      border-radius: var(--radius-sm);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 440px;
+      overflow-y: auto;
+      border: 1px solid #1e293b;
+    }
+
+    .clear-confirm-bar {
+      display: none;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 12.5px;
+      color: var(--danger);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .clear-confirm-bar.is-visible {
+      display: inline-flex;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-title">
+        <div class="brand-mark" aria-hidden="true">GTS</div>
+        <div>
+          <h1>Support Case Intake Form</h1>
+          <p class="subtitle">Static field keys with isolated inputs (100% local browser memory — zero network calls)</p>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="resetBtn" class="btn btn-secondary btn-sm">Clear All Fields</button>
+        <div id="clearConfirmBar" class="clear-confirm-bar" role="region" aria-label="Confirm clearing form">
+          <span>Clear all entered values?</span>
+          <button type="button" id="confirmClearYes" class="btn btn-secondary btn-sm">Yes, clear</button>
+          <button type="button" id="confirmClearNo" class="btn btn-secondary btn-sm">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="layout-grid">
+      <section class="card" aria-labelledby="intakeFormHeading">
+        <div class="card-header">
+          <h2 id="intakeFormHeading" class="card-title">Case &amp; Account Identifiers</h2>
+          <span style="font-size: 12px; color: var(--muted);">Blank optional fields automatically format as <code style="font-family: var(--mono);">N/A</code> or <code style="font-family: var(--mono);">None</code></span>
+        </div>
+
+        <form id="intakeForm" class="card-body" novalidate>
+          <div class="form-section">
+            <h3 class="section-heading">Case Intake Path</h3>
+            <div class="path-selector" role="radiogroup" aria-label="Case Intake Path">
+              <button type="button" class="path-option" role="radio" aria-checked="true" data-path="new">
+                <span class="path-option-title">
+                  <span>New Support Case</span>
+                  <span class="path-radio-dot" aria-hidden="true"></span>
+                </span>
+                <span class="path-option-desc">Automatically sets Response Type to <strong>First Reply</strong></span>
+              </button>
+
+              <button type="button" class="path-option" role="radio" aria-checked="false" data-path="existing">
+                <span class="path-option-title">
+                  <span>Existing Case (First Chat Session)</span>
+                  <span class="path-radio-dot" aria-hidden="true"></span>
+                </span>
+                <span class="path-option-desc">Includes Response Type &amp; conditional Case History</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="section-heading">Core Case Details</h3>
+            <div class="field-list">
+              <div class="field-grid-two">
+                <div class="field-item">
+                  <div class="static-label-bar">
+                    <label class="static-label" for="caseNumber">Support Case Number</label>
+                    <span class="lock-tag tag-required">Required</span>
+                  </div>
+                  <input
+                    type="text"
+                    id="caseNumber"
+                    class="input-control mono"
+                    placeholder="e.g., 00123456"
+                    autocomplete="off"
+                    spellcheck="false"
+                  >
+                  <p class="field-hint">Keep all leading zeros intact (8-digit <code style="font-family: var(--mono);">00...</code> format).</p>
+                  <p id="caseNumberFeedback" class="field-feedback" aria-live="polite"></p>
+                </div>
+
+                <div class="field-item">
+                  <div class="static-label-bar">
+                    <label class="static-label" for="caseLink">Case Link</label>
+                    <span class="lock-tag tag-optional">Optional</span>
+                  </div>
+                  <input
+                    type="url"
+                    id="caseLink"
+                    class="input-control mono"
+                    placeholder="https://example.lightning.force.com/lightning/r/Case/500.../view"
+                    autocomplete="off"
+                    spellcheck="false"
+                  >
+                  <p class="field-hint">Accepts <code style="font-family: var(--mono);">/view</code> or <code style="font-family: var(--mono);">/view?channel=OMNI</code>.</p>
+                  <p id="caseLinkFeedback" class="field-feedback" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <div class="field-item">
+                <div class="static-label-bar">
+                  <label class="static-label" for="caseSubject">Case Subject</label>
+                  <span class="lock-tag tag-optional">Optional</span>
+                </div>
+                <input
+                  type="text"
+                  id="caseSubject"
+                  class="input-control"
+                  placeholder="Enter the case subject line"
+                  autocomplete="off"
+                >
+              </div>
+
+              <div class="field-item">
+                <div class="static-label-bar">
+                  <label class="static-label" for="caseDescription">Original Case Description</label>
+                  <span class="lock-tag tag-required">Required</span>
+                </div>
+                <textarea
+                  id="caseDescription"
+                  class="textarea-control tall"
+                  placeholder="Paste the original case description submitted by the customer..."
+                ></textarea>
+                <p id="caseDescriptionFeedback" class="field-feedback" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="section-heading">Organization &amp; Account Identifiers</h3>
+            <div class="field-list">
+              <div class="field-grid-two">
+                <div class="field-item">
+                  <div class="static-label-bar">
+                    <label class="static-label" for="orgName">Organization Name</label>
+                    <span class="lock-tag tag-optional">Optional</span>
+                  </div>
+                  <input
+                    type="text"
+                    id="orgName"
+                    class="input-control"
+                    placeholder="e.g., Example Corp"
+                    autocomplete="off"
+                  >
+                </div>
+
+                <div class="field-item">
+                  <div class="static-label-bar">
+                    <label class="static-label" for="orgId">Organization ID</label>
+                    <span class="lock-tag tag-optional">Optional</span>
+                  </div>
+                  <input
+                    type="text"
+                    id="orgId"
+                    class="input-control mono"
+                    placeholder="e.g., 00000000-0000-0000-0000-000000000000"
+                    autocomplete="off"
+                    spellcheck="false"
+                  >
+                  <p id="orgIdFeedback" class="field-feedback" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <div class="field-grid-two">
+                <div class="field-item">
+                  <div class="static-label-bar">
+                    <label class="static-label" for="customerId">Customer ID</label>
+                    <span class="lock-tag tag-optional">Optional</span>
+                  </div>
+                  <input
+                    type="text"
+                    id="customerId"
+                    class="input-control mono"
+                    placeholder="e.g., CC-0000000000"
+                    autocomplete="off"
+                    spellcheck="false"
+                  >
+                </div>
+
+                <div class="field-item">
+                  <div class="static-label-bar">
+                    <label class="static-label" for="parentAccountId">Reporting / Parent Account ID</label>
+                    <span class="lock-tag tag-optional">Optional</span>
+                  </div>
+                  <input
+                    type="text"
+                    id="parentAccountId"
+                    class="input-control mono"
+                    placeholder="e.g., 1234567"
+                    autocomplete="off"
+                    spellcheck="false"
+                  >
+                  <p id="parentAccountIdFeedback" class="field-feedback" aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="section-heading">Requestor &amp; Case Origin</h3>
+            <div class="field-list">
+              <div class="field-grid-two">
+                <div class="field-item">
+                  <div class="static-label-bar">
+                    <label class="static-label" for="requestorEmail">Case Requestor Email</label>
+                    <span class="lock-tag tag-optional">Optional</span>
+                  </div>
+                  <input
+                    type="email"
+                    id="requestorEmail"
+                    class="input-control mono"
+                    placeholder="e.g., user@example.com"
+                    autocomplete="off"
+                    spellcheck="false"
+                  >
+                  <p id="requestorEmailFeedback" class="field-feedback" aria-live="polite"></p>
+                </div>
+
+                <div class="field-item">
+                  <div class="static-label-bar">
+                    <label class="static-label" for="requestorUserId">Case Requestor User ID</label>
+                    <span class="lock-tag tag-optional">Optional</span>
+                  </div>
+                  <input
+                    type="text"
+                    id="requestorUserId"
+                    class="input-control mono"
+                    placeholder="e.g., 1000000001"
+                    autocomplete="off"
+                    spellcheck="false"
+                  >
+                  <p id="requestorUserIdFeedback" class="field-feedback" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <div class="field-item">
+                <div class="static-label-bar">
+                  <span class="static-label" id="additionalIdsLabel">Additional IDs / Emails</span>
+                  <span class="lock-tag tag-optional">Optional</span>
+                </div>
+                <div id="additionalItemsContainer" class="additional-items-list" role="group" aria-labelledby="additionalIdsLabel"></div>
+                <div class="additional-actions-row">
+                  <button type="button" id="addAdditionalItemBtn" class="btn btn-secondary btn-sm">+ Add ID / Email</button>
+                </div>
+              </div>
+
+              <div class="field-item">
+                <div class="static-label-bar">
+                  <span class="static-label" id="internalCreatedLabel">Created Internally on Customer's Behalf?</span>
+                  <span class="lock-tag tag-optional">Default: No</span>
+                </div>
+                <div class="inline-choice-row">
+                  <div class="segmented-toggle" role="group" aria-labelledby="internalCreatedLabel">
+                    <button type="button" class="seg-btn" id="internalNoBtn" aria-pressed="true">No</button>
+                    <button type="button" class="seg-btn" id="internalYesBtn" aria-pressed="false">Yes (Internal Colleague)</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="internalCreatorWrap" class="field-item conditional-block">
+                <div class="static-label-bar">
+                  <label class="static-label" for="internalCreatorName">Colleague's Full Name</label>
+                  <span class="lock-tag tag-required">Required when Yes</span>
+                </div>
+                <input
+                  type="text"
+                  id="internalCreatorName"
+                  class="input-control"
+                  placeholder="Enter the colleague's full name"
+                  autocomplete="off"
+                >
+                <p id="internalCreatorFeedback" class="field-feedback" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+
+          <div id="existingCaseSection" class="form-section" style="display: none;">
+            <h3 class="section-heading">Existing Case Details</h3>
+            <div class="field-list">
+              <div class="field-item">
+                <div class="static-label-bar">
+                  <label class="static-label" for="responseType">Response Type</label>
+                  <span class="lock-tag tag-required">Required</span>
+                </div>
+                <select id="responseType" class="select-control">
+                  <option value="Support Case Update (Follow-up)">Support Case Update (Follow-up)</option>
+                  <option value="Resolving Message">Resolving Message</option>
+                  <option value="First Reply">First Reply</option>
+                </select>
+              </div>
+
+              <div id="caseHistoryWrap" class="field-item conditional-block is-visible">
+                <div class="static-label-bar">
+                  <label class="static-label" for="caseHistory">Prior Case Communications (Case History)</label>
+                  <span class="lock-tag tag-optional">Follow-up Context</span>
+                </div>
+                <textarea
+                  id="caseHistory"
+                  class="textarea-control tall"
+                  placeholder="Preface each message with 'Customer:' or 'Support:'..."
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="section-heading">Troubleshooting Direction</h3>
+            <div class="field-list">
+              <div class="field-item">
+                <div class="static-label-bar">
+                  <label class="static-label" for="tseNotes">TSE Notes / Troubleshooting Steps / Specific Points</label>
+                  <span class="lock-tag tag-optional">Optional</span>
+                </div>
+                <textarea
+                  id="tseNotes"
+                  class="textarea-control"
+                  placeholder="Share findings, logs, ticket IDs, or points to include (leave blank for 'None' to research from scratch)..."
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <aside class="card sticky-panel" aria-labelledby="outputHeading">
+        <div class="card-header">
+          <h2 id="outputHeading" class="card-title">Formatted Intake Payload</h2>
+          <span style="font-size: 12px; color: var(--muted);">Read-Only Preview</span>
+        </div>
+
+        <div class="card-body">
+          <div class="rename-helper">
+            <div>
+              <span class="rename-helper-label">Chat Session Rename Value</span>
+              <span id="renameValueDisplay" class="rename-helper-value">00...... (enter Case Number)</span>
+            </div>
+            <button type="button" id="copyCaseNumBtn" class="btn btn-secondary btn-sm">Copy Case #</button>
+          </div>
+
+          <div id="validationBanner" class="validation-banner" role="alert">
+            <strong>Check before copying:</strong>
+            <ul id="validationList"></ul>
+          </div>
+
+          <pre id="payloadPreview" class="output-pre" tabindex="0" aria-label="Generated Key-Value Intake Text"></pre>
+
+          <button type="button" id="copyPayloadBtn" class="btn btn-primary">
+            Copy Formatted Intake
+          </button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const state = {
+        path: 'new',
+        internalCreated: false,
+        additionalItems: []
+      };
+
+      let nextAdditionalItemId = 1;
+
+      const ADDITIONAL_ID_TYPES = [
+        { value: 'Sub-account ID', placeholder: 'e.g., 2345678' },
+        { value: 'Additional User Email', placeholder: 'e.g., colleague@example.com' },
+        { value: 'Additional User ID', placeholder: 'e.g., 1000000002' },
+        { value: 'Entity GUID', placeholder: 'e.g., MTIzNDU2N3xBUE18QVBQTElDQVRJT058OTg3NjU=' },
+        { value: 'Authentication Domain ID', placeholder: 'e.g., 11111111-2222-3333-4444-555555555555' },
+        { value: 'Jira Ticket ID', placeholder: 'e.g., PROJ-12345' },
+        { value: 'Related Case Number', placeholder: 'e.g., 00123457' },
+        { value: 'Other', placeholder: 'Enter ID or value...' }
+      ];
+
+      const pathButtons = document.querySelectorAll('.path-option');
+      const existingCaseSection = document.getElementById('existingCaseSection');
+      const responseTypeEl = document.getElementById('responseType');
+      const caseHistoryWrap = document.getElementById('caseHistoryWrap');
+
+      const internalNoBtn = document.getElementById('internalNoBtn');
+      const internalYesBtn = document.getElementById('internalYesBtn');
+      const internalCreatorWrap = document.getElementById('internalCreatorWrap');
+
+      const fields = {
+        caseNumber: document.getElementById('caseNumber'),
+        caseLink: document.getElementById('caseLink'),
+        caseSubject: document.getElementById('caseSubject'),
+        caseDescription: document.getElementById('caseDescription'),
+        orgName: document.getElementById('orgName'),
+        orgId: document.getElementById('orgId'),
+        customerId: document.getElementById('customerId'),
+        parentAccountId: document.getElementById('parentAccountId'),
+        requestorEmail: document.getElementById('requestorEmail'),
+        requestorUserId: document.getElementById('requestorUserId'),
+        internalCreatorName: document.getElementById('internalCreatorName'),
+        caseHistory: document.getElementById('caseHistory'),
+        tseNotes: document.getElementById('tseNotes')
+      };
+
+      const additionalItemsContainer = document.getElementById('additionalItemsContainer');
+      const addAdditionalItemBtn = document.getElementById('addAdditionalItemBtn');
+
+      const feedbacks = {
+        caseNumber: document.getElementById('caseNumberFeedback'),
+        caseLink: document.getElementById('caseLinkFeedback'),
+        caseDescription: document.getElementById('caseDescriptionFeedback'),
+        orgId: document.getElementById('orgIdFeedback'),
+        parentAccountId: document.getElementById('parentAccountIdFeedback'),
+        requestorEmail: document.getElementById('requestorEmailFeedback'),
+        requestorUserId: document.getElementById('requestorUserIdFeedback'),
+        internalCreator: document.getElementById('internalCreatorFeedback')
+      };
+
+      const renameValueDisplay = document.getElementById('renameValueDisplay');
+      const copyCaseNumBtn = document.getElementById('copyCaseNumBtn');
+      const payloadPreview = document.getElementById('payloadPreview');
+      const copyPayloadBtn = document.getElementById('copyPayloadBtn');
+      const validationBanner = document.getElementById('validationBanner');
+      const validationList = document.getElementById('validationList');
+
+      const resetBtn = document.getElementById('resetBtn');
+      const clearConfirmBar = document.getElementById('clearConfirmBar');
+      const confirmClearYes = document.getElementById('confirmClearYes');
+      const confirmClearNo = document.getElementById('confirmClearNo');
+
+      function setFieldFeedback(inputEl, feedbackEl, type, message) {
+        inputEl.classList.remove('is-invalid', 'is-warn');
+        feedbackEl.className = 'field-feedback';
+        feedbackEl.textContent = '';
+
+        if (!message) return;
+
+        if (type === 'error') {
+          inputEl.classList.add('is-invalid');
+          feedbackEl.classList.add('error');
+        } else if (type === 'warn') {
+          inputEl.classList.add('is-warn');
+          feedbackEl.classList.add('warn');
+        } else if (type === 'extracted') {
+          feedbackEl.classList.add('extracted');
+        }
+        feedbackEl.textContent = message;
+      }
+
+      function extractSalesforceCaseId(rawLink) {
+        if (!rawLink) return null;
+        const match = rawLink.match(/(500[a-zA-Z0-9]{12,15})/);
+        return match ? match : null;
+      }
+
+      function getPlaceholderForAdditionalType(typeVal) {
+        const found = ADDITIONAL_ID_TYPES.find((t) => t.value === typeVal);
+        return found ? found.placeholder : 'Enter ID or value...';
+      }
+
+      function validateAdditionalItem(item) {
+        const val = item.value.trim();
+        if (!val) return null;
+
+        if (item.type === 'Additional User Email') {
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+            return 'Does not look like a standard email address.';
+          }
+        } else if (item.type === 'Sub-account ID' || item.type === 'Additional User ID') {
+          if (val.includes('@')) {
+            return 'Looks like an email — select "Additional User Email" if needed.';
+          }
+          if (!/^\d+$/.test(val)) {
+            return item.type + ' is typically numeric.';
+          }
+        } else if (item.type === 'Related Case Number') {
+          const cleanCase = val.replace(/^#/, '');
+          if (!/^\d+$/.test(cleanCase)) {
+            return 'Expected digits only (e.g., 00123457).';
+          }
+          if (cleanCase.length < 8) {
+            return 'Fewer than 8 digits — ensure leading zeros (00...) are kept.';
+          }
+        }
+        return null;
+      }
+
+      function renderAdditionalItems() {
+        additionalItemsContainer.innerHTML = '';
+
+        if (state.additionalItems.length === 0) {
+          const emptyDiv = document.createElement('div');
+          emptyDiv.className = 'additional-empty-state';
+          emptyDiv.textContent = 'No additional IDs or emails added (defaults to "None" in output). Click "+ Add ID / Email" to add entries.';
+          additionalItemsContainer.appendChild(emptyDiv);
+          return;
+        }
+
+        state.additionalItems.forEach((item, index) => {
+          const row = document.createElement('div');
+          row.className = 'additional-item-row' + (item.type === 'Other' ? ' has-custom-label' : '');
+
+          const typeCell = document.createElement('div');
+          typeCell.className = 'additional-cell';
+          const selectEl = document.createElement('select');
+          selectEl.className = 'select-control';
+          selectEl.setAttribute('aria-label', 'Additional ID type ' + (index + 1));
+
+          ADDITIONAL_ID_TYPES.forEach((opt) => {
+            const optionEl = document.createElement('option');
+            optionEl.value = opt.value;
+            optionEl.textContent = opt.value;
+            if (opt.value === item.type) {
+              optionEl.selected = true;
+            }
+            selectEl.appendChild(optionEl);
+          });
+          typeCell.appendChild(selectEl);
+          row.appendChild(typeCell);
+
+          let customInputEl = null;
+          if (item.type === 'Other') {
+            const customCell = document.createElement('div');
+            customCell.className = 'additional-cell';
+            customInputEl = document.createElement('input');
+            customInputEl.type = 'text';
+            customInputEl.className = 'input-control';
+            customInputEl.placeholder = 'Custom label (e.g., Policy ID)';
+            customInputEl.value = item.customLabel;
+            customInputEl.autocomplete = 'off';
+            customInputEl.setAttribute('aria-label', 'Custom ID label ' + (index + 1));
+            customCell.appendChild(customInputEl);
+            row.appendChild(customCell);
+          }
+
+          const valCell = document.createElement('div');
+          valCell.className = 'additional-cell';
+          const valInputEl = document.createElement('input');
+          valInputEl.type = item.type === 'Additional User Email' ? 'email' : 'text';
+          valInputEl.className = 'input-control mono';
+          valInputEl.placeholder = getPlaceholderForAdditionalType(item.type);
+          valInputEl.value = item.value;
+          valInputEl.autocomplete = 'off';
+          valInputEl.spellcheck = false;
+          valInputEl.setAttribute('aria-label', item.type + ' value ' + (index + 1));
+
+          const warnEl = document.createElement('p');
+          warnEl.className = 'field-feedback';
+          warnEl.setAttribute('aria-live', 'polite');
+
+          const syncRowWarning = () => {
+            const warnMsg = validateAdditionalItem(item);
+            valInputEl.classList.toggle('is-warn', Boolean(warnMsg));
+            warnEl.className = warnMsg ? 'field-feedback warn' : 'field-feedback';
+            warnEl.textContent = warnMsg || '';
+          };
+          syncRowWarning();
+
+          valCell.appendChild(valInputEl);
+          valCell.appendChild(warnEl);
+          row.appendChild(valCell);
+
+          const deleteBtn = document.createElement('button');
+          deleteBtn.type = 'button';
+          deleteBtn.className = 'btn btn-delete-row';
+          deleteBtn.textContent = 'Delete';
+          deleteBtn.setAttribute('aria-label', 'Delete ' + item.type + ' row ' + (index + 1));
+          row.appendChild(deleteBtn);
+
+          selectEl.addEventListener('change', () => {
+            item.type = selectEl.value;
+            validationBanner.classList.remove('is-visible');
+            renderAdditionalItems();
+            updateUI(false);
+          });
+
+          if (customInputEl) {
+            customInputEl.addEventListener('input', () => {
+              item.customLabel = customInputEl.value;
+              validationBanner.classList.remove('is-visible');
+              updateUI(false);
+            });
+          }
+
+          valInputEl.addEventListener('input', () => {
+            item.value = valInputEl.value;
+            syncRowWarning();
+            validationBanner.classList.remove('is-visible');
+            updateUI(false);
+          });
+
+          deleteBtn.addEventListener('click', () => {
+            state.additionalItems = state.additionalItems.filter((entry) => entry.id !== item.id);
+            validationBanner.classList.remove('is-visible');
+            renderAdditionalItems();
+            updateUI(false);
+          });
+
+          additionalItemsContainer.appendChild(row);
+        });
+      }
+
+      function validateFields(showRequiredErrors) {
+        const issues = [];
+
+        const rawCaseNum = fields.caseNumber.value.trim().replace(/^#/, '');
+        if (!rawCaseNum) {
+          if (showRequiredErrors) {
+            setFieldFeedback(fields.caseNumber, feedbacks.caseNumber, 'error', 'Support Case Number is required.');
+          } else {
+            setFieldFeedback(fields.caseNumber, feedbacks.caseNumber, null, '');
+          }
+          issues.push('Support Case Number is required.');
+        } else if (!/^\d+$/.test(rawCaseNum)) {
+          setFieldFeedback(fields.caseNumber, feedbacks.caseNumber, 'warn', 'Expected digits only (e.g., 00123456). Check that another ID was not pasted here.');
+        } else if (rawCaseNum.length < 8) {
+          setFieldFeedback(fields.caseNumber, feedbacks.caseNumber, 'warn', 'Fewer than 8 digits — ensure leading zeros (00...) were not stripped.');
+        } else {
+          setFieldFeedback(fields.caseNumber, feedbacks.caseNumber, null, '');
+        }
+
+        const rawLink = fields.caseLink.value.trim();
+        if (rawLink && rawLink.toLowerCase() !== 'n/a') {
+          const sfId = extractSalesforceCaseId(rawLink);
+          if (sfId) {
+            setFieldFeedback(fields.caseLink, feedbacks.caseLink, 'extracted', 'Detected Case Record ID: ' + sfId);
+          } else {
+            setFieldFeedback(fields.caseLink, feedbacks.caseLink, 'warn', 'No 500... Case Record ID detected in this link.');
+          }
+        } else {
+          setFieldFeedback(fields.caseLink, feedbacks.caseLink, null, '');
+        }
+
+        const rawDesc = fields.caseDescription.value.trim();
+        if (!rawDesc) {
+          if (showRequiredErrors) {
+            setFieldFeedback(fields.caseDescription, feedbacks.caseDescription, 'error', 'Original Case Description is required.');
+          } else {
+            setFieldFeedback(fields.caseDescription, feedbacks.caseDescription, null, '');
+          }
+          issues.push('Original Case Description is required.');
+        } else {
+          setFieldFeedback(fields.caseDescription, feedbacks.caseDescription, null, '');
+        }
+
+        const rawOrgId = fields.orgId.value.trim();
+        if (rawOrgId && rawOrgId.toLowerCase() !== 'n/a') {
+          if (rawOrgId.includes('@')) {
+            setFieldFeedback(fields.orgId, feedbacks.orgId, 'warn', 'Looks like an email address — check if this belongs in Case Requestor Email.');
+          } else if (/^\d+$/.test(rawOrgId)) {
+            setFieldFeedback(fields.orgId, feedbacks.orgId, 'warn', 'Numeric value detected — Organization ID is typically a UUID (Parent Account ID is numeric).');
+          } else {
+            setFieldFeedback(fields.orgId, feedbacks.orgId, null, '');
+          }
+        } else {
+          setFieldFeedback(fields.orgId, feedbacks.orgId, null, '');
+        }
+
+        const rawAcctId = fields.parentAccountId.value.trim();
+        if (rawAcctId && rawAcctId.toLowerCase() !== 'n/a') {
+          if (/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(rawAcctId)) {
+            setFieldFeedback(fields.parentAccountId, feedbacks.parentAccountId, 'warn', 'Looks like an Organization UUID — Reporting / Parent Account ID is typically numeric.');
+          } else if (rawAcctId.includes('@')) {
+            setFieldFeedback(fields.parentAccountId, feedbacks.parentAccountId, 'warn', 'Looks like an email address rather than an Account ID.');
+          } else {
+            setFieldFeedback(fields.parentAccountId, feedbacks.parentAccountId, null, '');
+          }
+        } else {
+          setFieldFeedback(fields.parentAccountId, feedbacks.parentAccountId, null, '');
+        }
+
+        const rawEmail = fields.requestorEmail.value.trim();
+        if (rawEmail && rawEmail.toLowerCase() !== 'n/a') {
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail)) {
+            setFieldFeedback(fields.requestorEmail, feedbacks.requestorEmail, 'warn', 'Does not look like a standard email address.');
+          } else {
+            setFieldFeedback(fields.requestorEmail, feedbacks.requestorEmail, null, '');
+          }
+        } else {
+          setFieldFeedback(fields.requestorEmail, feedbacks.requestorEmail, null, '');
+        }
+
+        const rawUserId = fields.requestorUserId.value.trim();
+        if (rawUserId && rawUserId.toLowerCase() !== 'n/a') {
+          if (rawUserId.includes('@')) {
+            setFieldFeedback(fields.requestorUserId, feedbacks.requestorUserId, 'warn', 'Looks like an email — check if this belongs in Case Requestor Email.');
+          } else {
+            setFieldFeedback(fields.requestorUserId, feedbacks.requestorUserId, null, '');
+          }
+        } else {
+          setFieldFeedback(fields.requestorUserId, feedbacks.requestorUserId, null, '');
+        }
+
+        if (state.internalCreated) {
+          const creator = fields.internalCreatorName.value.trim();
+          if (!creator) {
+            if (showRequiredErrors) {
+              setFieldFeedback(fields.internalCreatorName, feedbacks.internalCreator, 'error', 'Enter the colleague\'s full name (or switch toggle to No).');
+            } else {
+              setFieldFeedback(fields.internalCreatorName, feedbacks.internalCreator, null, '');
+            }
+            issues.push('Colleague\'s Full Name is required when Internally Created is Yes.');
+          } else {
+            setFieldFeedback(fields.internalCreatorName, feedbacks.internalCreator, null, '');
+          }
+        } else {
+          setFieldFeedback(fields.internalCreatorName, feedbacks.internalCreator, null, '');
+        }
+
+        return issues;
+      }
+
+      function valOrNA(el) {
+        const v = el.value.trim();
+        return v ? v : 'N/A';
+      }
+
+      function buildPayloadText() {
+        const rawCaseNum = fields.caseNumber.value.trim().replace(/^#/, '');
+        const caseNumOut = rawCaseNum || '[REQUIRED - Support Case Number]';
+        const caseLinkOut = valOrNA(fields.caseLink);
+        const sfId = extractSalesforceCaseId(fields.caseLink.value.trim());
+
+        const subjectOut = valOrNA(fields.caseSubject);
+        const orgNameOut = valOrNA(fields.orgName);
+        const orgIdOut = valOrNA(fields.orgId);
+        const customerIdOut = valOrNA(fields.customerId);
+        const parentAcctOut = valOrNA(fields.parentAccountId);
+        const reqEmailOut = valOrNA(fields.requestorEmail);
+        const reqUserIdOut = valOrNA(fields.requestorUserId);
+
+        const formattedAdditional = state.additionalItems
+          .map((item) => {
+            const val = item.value.trim();
+            if (!val) return null;
+            const label = item.type === 'Other'
+              ? (item.customLabel.trim() || 'Other ID')
+              : item.type;
+            return label + ': ' + val;
+          })
+          .filter(Boolean);
+        const addIdsOut = formattedAdditional.length > 0
+          ? formattedAdditional.join('; ')
+          : 'None';
+
+        const internalOut = state.internalCreated
+          ? (fields.internalCreatorName.value.trim() || '[REQUIRED - Employee Full Name]')
+          : 'No';
+
+        const responseTypeOut = state.path === 'new'
+          ? 'First Reply'
+          : responseTypeEl.value;
+
+        const descVal = fields.caseDescription.value.trim();
+        const descOut = descVal || '[REQUIRED - Original Case Description]';
+
+        const notesVal = fields.tseNotes.value.trim();
+        const notesOut = notesVal || 'None';
+
+        const starterLine = state.path === 'new'
+          ? 'I have been assigned a new support case. Here are the mapped case details:'
+          : 'I have an existing case with no prior Gemini chat session. Here are the mapped case details:';
+
+        const lines = [
+          starterLine,
+          '',
+          'Support Case Number: ' + caseNumOut,
+          'Case Link: ' + caseLinkOut + (sfId ? ' (Salesforce Case ID: ' + sfId + ')' : ''),
+          'Case Subject: ' + subjectOut,
+          'Organization Name: ' + orgNameOut,
+          'Organization ID: ' + orgIdOut,
+          'Customer ID: ' + customerIdOut,
+          'Reporting / Parent Account ID: ' + parentAcctOut,
+          'Case Requestor Email: ' + reqEmailOut,
+          'Case Requestor User ID: ' + reqUserIdOut,
+          'Additional IDs/Emails: ' + addIdsOut,
+          'Internal Creator Name: ' + internalOut,
+          'Response Type: ' + responseTypeOut
+        ];
+
+        if (state.path === 'existing' && responseTypeEl.value === 'Support Case Update (Follow-up)') {
+          const histVal = fields.caseHistory.value.trim();
+          lines.push('---');
+          lines.push('Case History:');
+          lines.push(histVal || 'None');
+        }
+
+        lines.push('---');
+        lines.push('Original Case Description:');
+        lines.push(descOut);
+        lines.push('---');
+        lines.push('TSE Notes:');
+        lines.push(notesOut);
+
+        return lines.join('\n');
+      }
+
+      function updateUI(showRequiredErrors) {
+        const rawCaseNum = fields.caseNumber.value.trim().replace(/^#/, '');
+        renameValueDisplay.textContent = rawCaseNum ? rawCaseNum : '00...... (enter Case Number)';
+
+        validateFields(Boolean(showRequiredErrors));
+        payloadPreview.textContent = buildPayloadText();
+      }
+
+      function copyTextToClipboard(text, btnEl, defaultLabel, successLabel) {
+        const finishCopy = () => {
+          btnEl.textContent = successLabel;
+          btnEl.classList.add('copied');
+          setTimeout(() => {
+            btnEl.textContent = defaultLabel;
+            btnEl.classList.remove('copied');
+          }, 1800);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(finishCopy).catch(() => {
+            fallbackCopy(text, finishCopy);
+          });
+        } else {
+          fallbackCopy(text, finishCopy);
+        }
+      }
+
+      function fallbackCopy(text, onDone) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          onDone();
+        } catch (e) {
+          const range = document.createRange();
+          range.selectNodeContents(payloadPreview);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+        document.body.removeChild(temp);
+      }
+
+      pathButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.path = btn.getAttribute('data-path');
+          pathButtons.forEach((b) => {
+            b.setAttribute('aria-checked', b === btn ? 'true' : 'false');
+          });
+          existingCaseSection.style.display = state.path === 'existing' ? 'block' : 'none';
+          validationBanner.classList.remove('is-visible');
+          updateUI(false);
+        });
+      });
+
+      responseTypeEl.addEventListener('change', () => {
+        const isFollowUp = responseTypeEl.value === 'Support Case Update (Follow-up)';
+        caseHistoryWrap.classList.toggle('is-visible', isFollowUp);
+        updateUI(false);
+      });
+
+      function setInternalToggle(isYes) {
+        state.internalCreated = isYes;
+        internalNoBtn.setAttribute('aria-pressed', !isYes ? 'true' : 'false');
+        internalYesBtn.setAttribute('aria-pressed', isYes ? 'true' : 'false');
+        internalCreatorWrap.classList.toggle('is-visible', isYes);
+        validationBanner.classList.remove('is-visible');
+        updateUI(false);
+      }
+
+      internalNoBtn.addEventListener('click', () => setInternalToggle(false));
+      internalYesBtn.addEventListener('click', () => setInternalToggle(true));
+
+      Object.values(fields).forEach((el) => {
+        el.addEventListener('input', () => {
+          validationBanner.classList.remove('is-visible');
+          updateUI(false);
+        });
+      });
+
+      addAdditionalItemBtn.addEventListener('click', () => {
+        state.additionalItems.push({
+          id: nextAdditionalItemId++,
+          type: 'Sub-account ID',
+          customLabel: '',
+          value: ''
+        });
+        validationBanner.classList.remove('is-visible');
+        renderAdditionalItems();
+        updateUI(false);
+
+        const rowInputs = additionalItemsContainer.querySelectorAll('input');
+        if (rowInputs.length > 0) {
+          rowInputs[rowInputs.length - 1].focus();
+        }
+      });
+
+      copyCaseNumBtn.addEventListener('click', () => {
+        const rawCaseNum = fields.caseNumber.value.trim().replace(/^#/, '');
+        if (!rawCaseNum) {
+          fields.caseNumber.focus();
+          validateFields(true);
+          return;
+        }
+        copyTextToClipboard(rawCaseNum, copyCaseNumBtn, 'Copy Case #', 'Copied!');
+      });
+
+      copyPayloadBtn.addEventListener('click', () => {
+        const issues = validateFields(true);
+        if (issues.length > 0) {
+          validationList.innerHTML = '';
+          issues.forEach((msg) => {
+            const li = document.createElement('li');
+            li.textContent = msg;
+            validationList.appendChild(li);
+          });
+          validationBanner.classList.add('is-visible');
+          return;
+        }
+
+        validationBanner.classList.remove('is-visible');
+        const payload = buildPayloadText();
+        copyTextToClipboard(
+          payload,
+          copyPayloadBtn,
+          'Copy Formatted Intake',
+          'Copied Intake Block!'
+        );
+      });
+
+      resetBtn.addEventListener('click', () => {
+        clearConfirmBar.classList.add('is-visible');
+      });
+
+      confirmClearNo.addEventListener('click', () => {
+        clearConfirmBar.classList.remove('is-visible');
+      });
+
+      confirmClearYes.addEventListener('click', () => {
+        Object.values(fields).forEach((el) => {
+          el.value = '';
+        });
+        state.additionalItems = [];
+        renderAdditionalItems();
+        responseTypeEl.value = 'Support Case Update (Follow-up)';
+        caseHistoryWrap.classList.add('is-visible');
+        setInternalToggle(false);
+
+        state.path = 'new';
+        pathButtons.forEach((b) => {
+          b.setAttribute('aria-checked', b.getAttribute('data-path') === 'new' ? 'true' : 'false');
+        });
+        existingCaseSection.style.display = 'none';
+
+        validationBanner.classList.remove('is-visible');
+        clearConfirmBar.classList.remove('is-visible');
+        updateUI(false);
+        fields.caseNumber.focus();
+      });
+
+      renderAdditionalItems();
+      updateUI(false);
+    })();
+  </script>
+</body>
+</html>
